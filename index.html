@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Name — Portfolio</title>
+
+  <style>
+    :root {
+      --orange: #f04b1b;
+      --cream: #f5f3ed;
+      --ink: #171717;
+      --muted: #77736d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #30100b;
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .site {
+      width: min(100% - 32px, 1080px);
+      margin: 28px auto;
+      background: var(--cream);
+      box-shadow: 0 20px 60px #16080588;
+    }
+
+    header {
+      position: absolute;
+      z-index: 2;
+      display: flex;
+      width: min(100% - 32px, 1080px);
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 5%;
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .logo {
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+    }
+
+    nav a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      opacity: 0.7;
+    }
+
+    .hero {
+      position: relative;
+      display: flex;
+      min-height: 590px;
+      align-items: center;
+      overflow: hidden;
+      background: var(--orange);
+      color: white;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+      width: 58%;
+      padding: 100px 0 48px 7%;
+    }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(68px, 11vw, 142px);
+      line-height: 0.82;
+      letter-spacing: -0.09em;
+      text-transform: uppercase;
+    }
+
+    .intro {
+      max-width: 330px;
+      margin-top: 28px;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .hero-photo {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 53%;
+      height: 88%;
+      object-fit: cover;
+      object-position: center top;
+      mix-blend-mode: multiply;
+    }
+
+    .ticker {
+      overflow: hidden;
+      padding: 15px;
+      border-bottom: 1px solid #ddd9d1;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-align: center;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .section {
+      padding: 76px 7%;
+    }
+
+    .section-label {
+      margin: 0 0 18px;
+      color: var(--orange);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .impact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: start;
+    }
+
+    .impact h2 {
+      max-width: 470px;
+      margin: 0;
+      font-size: clamp(42px, 7vw, 82px);
+      line-height: 0.9;
+      letter-spacing: -0.08em;
+      text-transform: uppercase;
+    }
+
+    .impact p,
+    .project p {
+      color: #5c5953;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+    }
+
+    .project {
+      overflow: hidden;
+      background: white;
+    }
+
+    .project img {
+      display: block;
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      transition: transform 400ms ease;
+    }
+
+    .project:hover img {
+      transform: scale(1.04);
+    }
+
+    .project-copy {
+      padding: 22px;
+    }
+
+    .project-copy h3 {
+      margin: 0;
+      font-size: 26px;
+      letter-spacing: -0.05em;
+      text-transform: uppercase;
+    }
+
+    .project-copy p {
+      margin-bottom: 0;
+    }
+
+    .contact {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      background: var(--orange);
+      color: white;
+    }
+
+    .contact h2 {
+      margin: 0;
+      font-size: clamp(42px, 8vw, 90px);
+      line-height: 0.88;
+      letter-spacing: -0.08em;
+      text-transform: uppercase;
+    }
+
+    .contact a {
+      padding: 15px 20px;
+      background: var(--ink);
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      padding: 20px 7%;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    @media (max-width: 650px) {
+      .site {
+        width: 100%;
+        margin: 0;
+      }
+
+      header {
+        width: 100%;
+        padding: 20px 6%;
+      }
+
+      nav {
+        gap: 12px;
+      }
+
+      .hero {
+        min-height: 650px;
+        align-items: flex-start;
+      }
+
+      .hero-copy {
+        width: 100%;
+        padding: 120px 6% 0;
+      }
+
+      .hero-photo {
+        width: 82%;
+        height: 52%;
+        opacity: 0.9;
+      }
+
+      .impact,
+      .projects {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .section {
+        padding: 55px 6%;
+      }
+
+      .contact {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      footer {
+        gap: 10px;
+        flex-wrap: wrap;
+        padding: 20px 6%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="site">
+    <header>
+      <a class="logo" href="#" style="color: inherit; text-decoration: none;">Your Name</a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Designer · Creator · Your City</p>
+        <h1>Your<br>Portfolio</h1>
+        <p class="intro">
+          I create clear, thoughtful digital experiences for people and brands.
+          Welcome to my selected work.
+        </p>
+      </div>
+      <img
+        class="hero-photo"
+        src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1200&q=85"
+        alt="Portrait of the portfolio owner"
+      >
+    </section>
+
+    <div class="ticker">
+      Branding &nbsp; • &nbsp; Web Design &nbsp; • &nbsp; Photography &nbsp; • &nbsp; Creative Direction
+    </div>
+
+    <section class="section impact" id="about">
+      <div>
+        <p class="section-label">A little about me</p>
+        <h2>My impact through user experience</h2>
+      </div>
+      <p>
+        I’m Your Name, a designer who enjoys turning ideas into useful,
+        memorable experiences. I work across visual identity, web design,
+        and creative direction, bringing care and curiosity to every project.
+      </p>
+    </section>
+
+    <section class="section" id="work">
+      <p class="section-label">Selected work · 2024–2026</p>
+      <div class="projects">
+        <article class="project">
+          <img
+            src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85"
+            alt="Bright, modern creative workspace"
+            loading="lazy"
+          >
+          <div class="project-copy">
+            <h3>Good Things Studio</h3>
+            <p>Brand identity · Website design</p>
+          </div>
+        </article>
+
+        <article class="project">
+          <img
+            src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1000&q=85"
+            alt="Carefully arranged objects in a home"
+            loading="lazy"
+          >
+          <div class="project-copy">
+            <h3>Everyday Objects</h3>
+            <p>Art direction · Photography</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div>
+        <p class="eyebrow">Have a project in mind?</p>
+        <h2>Let’s make<br>something good.</h2>
+      </div>
+      <a href="mailto:hello@example.com">Email me ↗</a>
+    </section>
+
+    <footer>
+      <span>© 2026 Your Name</span>
+      <span>Instagram · Behance · LinkedIn</span>
+    </footer>
+  </main>
+</body>
+</html>
