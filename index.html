@@ -13,7 +13,7 @@
       <nav>
         <a href="#about">About</a>
         <a href="#work">Work</a>
-        <a class="nav-contact" href="harshrajput2159@gmail.com">
+        <a class="nav-email" href="harshrajput2159@gmail.com">
           Let’s talk ↗
         </a>
       </nav>
@@ -65,7 +65,7 @@
 
           <figure class="second-photo">
             <img
-              src="assets/portrait-night.jpeg"
+              src="portrait-night.jpeg"
               alt="Harsh rajput by the waterfront at night"
             >
             <figcaption>A moment outside the classroom</figcaption>
@@ -111,6 +111,15 @@
       <a href="mailto:your-email@example.com">
         Let’s make<br>something <em>good.</em> ↗
       </a>
+
+      <div>
+         <form action="/contact" method="POST">
+                        <input name="name" placeholder="Your name" required>
+                        <input name="email" type="email" placeholder="Your email" required>
+                        <textarea name="message" placeholder="Tell me about your project" required></textarea>
+                        <button type="submit">Send message <span>↗</span></button>
+                    </form>
+      </div>
 
       <div class="footer-bottom">
         <span>© 2026 Harsh rajput</span>
