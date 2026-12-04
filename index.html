@@ -2,379 +2,121 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>harsh rajput — Portfolio</title>
-
-  <style>
-    :root {
-      --orange: #f04b1b;
-      --cream: #f5f3ed;
-      --ink: #171717;
-      --muted: #77736d;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      background: #30100b;
-      color: var(--ink);
-      font-family: Arial, Helvetica, sans-serif;
-    }
-
-    .site {
-      width: min(100% - 32px, 1080px);
-      margin: 28px auto;
-      background: var(--cream);
-      box-shadow: 0 20px 60px #16080588;
-    }
-
-    header {
-      position: absolute;
-      z-index: 2;
-      display: flex;
-      width: min(100% - 32px, 1080px);
-      align-items: center;
-      justify-content: space-between;
-      padding: 24px 5%;
-      color: white;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .logo {
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    nav {
-      display: flex;
-      gap: 24px;
-    }
-
-    nav a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    nav a:hover {
-      opacity: 0.7;
-    }
-
-    .hero {
-      position: relative;
-      display: flex;
-      min-height: 590px;
-      align-items: center;
-      overflow: hidden;
-      background: var(--orange);
-      color: white;
-    }
-
-    .hero-copy {
-      position: relative;
-      z-index: 1;
-      width: 58%;
-      padding: 100px 0 48px 7%;
-    }
-
-    .eyebrow {
-      margin: 0 0 18px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-    }
-
-    .hero h1 {
-      margin: 0;
-      font-size: clamp(68px, 11vw, 142px);
-      line-height: 0.82;
-      letter-spacing: -0.09em;
-      text-transform: uppercase;
-    }
-
-    .intro {
-      max-width: 330px;
-      margin-top: 28px;
-      font-size: 14px;
-      line-height: 1.7;
-    }
-
-    .hero-photo {
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      width: 53%;
-      height: 88%;
-      object-fit: cover;
-      object-position: center top;
-      mix-blend-mode: multiply;
-    }
-
-    .ticker {
-      overflow: hidden;
-      padding: 15px;
-      border-bottom: 1px solid #ddd9d1;
-      color: var(--muted);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      text-align: center;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .section {
-      padding: 76px 7%;
-    }
-
-    .section-label {
-      margin: 0 0 18px;
-      color: var(--orange);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-
-    .impact {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 50px;
-      align-items: start;
-    }
-
-    .impact h2 {
-      max-width: 470px;
-      margin: 0;
-      font-size: clamp(42px, 7vw, 82px);
-      line-height: 0.9;
-      letter-spacing: -0.08em;
-      text-transform: uppercase;
-    }
-
-    .impact p,
-    .project p {
-      color: #5c5953;
-      font-size: 14px;
-      line-height: 1.8;
-    }
-
-    .projects {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 22px;
-    }
-
-    .project {
-      overflow: hidden;
-      background: white;
-    }
-
-    .project img {
-      display: block;
-      width: 100%;
-      height: 300px;
-      object-fit: cover;
-      transition: transform 400ms ease;
-    }
-
-    .project:hover img {
-      transform: scale(1.04);
-    }
-
-    .project-copy {
-      padding: 22px;
-    }
-
-    .project-copy h3 {
-      margin: 0;
-      font-size: 26px;
-      letter-spacing: -0.05em;
-      text-transform: uppercase;
-    }
-
-    .project-copy p {
-      margin-bottom: 0;
-    }
-
-    .contact {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 20px;
-      background: var(--orange);
-      color: white;
-    }
-
-    .contact h2 {
-      margin: 0;
-      font-size: clamp(42px, 8vw, 90px);
-      line-height: 0.88;
-      letter-spacing: -0.08em;
-      text-transform: uppercase;
-    }
-
-    .contact a {
-      padding: 15px 20px;
-      background: var(--ink);
-      color: white;
-      font-size: 12px;
-      font-weight: 700;
-      text-decoration: none;
-      text-transform: uppercase;
-    }
-
-    footer {
-      display: flex;
-      justify-content: space-between;
-      padding: 20px 7%;
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    @media (max-width: 650px) {
-      .site {
-        width: 100%;
-        margin: 0;
-      }
-
-      header {
-        width: 100%;
-        padding: 20px 6%;
-      }
-
-      nav {
-        gap: 12px;
-      }
-
-      .hero {
-        min-height: 650px;
-        align-items: flex-start;
-      }
-
-      .hero-copy {
-        width: 100%;
-        padding: 120px 6% 0;
-      }
-
-      .hero-photo {
-        width: 82%;
-        height: 52%;
-        opacity: 0.9;
-      }
-
-      .impact,
-      .projects {
-        grid-template-columns: 1fr;
-        gap: 24px;
-      }
-
-      .section {
-        padding: 55px 6%;
-      }
-
-      .contact {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      footer {
-        gap: 10px;
-        flex-wrap: wrap;
-        padding: 20px 6%;
-      }
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indra Jeet — Portfolio</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-  <main class="site">
-    <header>
-      <a class="logo" href="#" style="color: inherit; text-decoration: none;">harsh rajput</a>
-      <nav aria-label="Main navigation">
+  <main class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#home">IJ<span>.</span></a>
+      <nav>
         <a href="#about">About</a>
         <a href="#work">Work</a>
-        <a href="#contact">Contact</a>
+        <a class="nav-contact" href="mailto:your-email@example.com">
+          Let’s talk ↗
+        </a>
       </nav>
     </header>
 
-    <section class="hero">
+    <section class="hero" id="home">
       <div class="hero-copy">
-        <p class="eyebrow">coder. learner. student.</p>
-        <h1>my<br>Profile</h1>
-        <p class="intro">
-          I create clear, thoughtful digital experiences for people and brands.
-          Welcome to my selected work.
+        <p class="eyebrow">● my PORTFOLIO</p>
+        <p class="giant-name" aria-hidden="true">HARSH</p>
+        <p class="intro">Curious mind.<br>Creative by nature.</p>
+        <h1>Hi, I’m <span>HARSH RAJPUT.</span></h1>
+        <p class="hero-note">
+          I’m learning, creating, and turning ideas into things people can see and use.
         </p>
+        <a class="round-link" href="#about" aria-label="Scroll to about section">↓</a>
       </div>
-      <img
-        class="hero-photo"
-        src="=https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1200&q=85"
-        alt="Portrait of the portfolio owner"
-      >
+
+      <div class="hero-image-wrap">
+        <img
+          class="hero-image"
+          src="assets/portrait.jpeg"
+          alt="Indra Jeet standing outdoors"
+        >
+        <div class="image-caption">
+          <span>01 / HELLO</span>
+          <span>HARSH RAJPUT</span>
+        </div>
+      </div>
     </section>
 
-    <div class="ticker">
-      python &nbsp; • &nbsp; Web Design &nbsp; • &nbsp; html &nbsp; • &nbsp; css
-    </div>
+    <section class="about section-pad" id="about">
+      <div class="section-label"><span>01</span> A LITTLE ABOUT ME</div>
 
-    <section class="section impact" id="about">
-      <div>
-        <p class="section-label">A little about me</p>
-        <h2>My impact through user experience</h2>
-      </div>
-      <p>
-        I’m harsh rajput, a developer who enjoys turning ideas into useful,
-        memorable experiences. I work across web development,
-        and creative direction, bringing care and curiosity to every project.
-      </p>
-    </section>
+      <div class="about-content">
+        <h2>Making ideas<br>feel <em>real.</em></h2>
 
-    <section class="section" id="work">
-      <p class="section-label">Selected work · 2025–2029</p>
-      <div class="projects">
-        <article class="project">
-          <img
-            src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85"
-            alt="Bright, modern creative workspace"
-            loading="lazy"
-          >
-          <div class="project-copy">
-            <h3>Good Things Studio</h3>
-            <p>Brand identity · Website design</p>
+        <div class="about-text">
+          <p>
+            I’m HARSH RAJPUT who enjoys exploring design, technology, and the
+            details that make a good idea stand out. This portfolio is a home
+            for the things I’m learning and creating.
+          </p>
+
+          <div class="chips">
+            <span>Curiosity</span>
+            <span>Creative thinking</span>
+            <span>Always learning</span>
           </div>
+
+          <figure class="second-photo">
+            <img
+              src="assets/portrait-night.jpeg"
+              alt="Harsh rajput by the waterfront at night"
+            >
+            <figcaption>A moment outside the classroom</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="work section-pad" id="work">
+      <div class="section-label"><span>02</span> WHAT I’M EXPLORING</div>
+
+      <div class="work-heading">
+        <h2>Learning in<br>progress<span>.</span></h2>
+        <p>A few areas I’m excited to grow in.</p>
+      </div>
+
+      <div class="cards">
+        <article class="work-card card-orange">
+          <span class="card-number">01 / VISUALS</span>
+          <div class="card-art">Aa</div>
+          <h3>Visual design</h3>
+          <p>Exploring colour, typography, and layouts.</p>
         </article>
 
-        <article class="project">
-          <img
-            src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1000&q=85"
-            alt="Carefully arranged objects in a home"
-            loading="lazy"
-          >
-          <div class="project-copy">
-            <h3>Everyday Objects</h3>
-            <p>Art direction · Photography</p>
-          </div>
+        <article class="work-card card-lime">
+          <span class="card-number">02 / DIGITAL</span>
+          <div class="card-art">&lt;/&gt;</div>
+          <h3>Web creation</h3>
+          <p>Learning how ideas come to life on screen.</p>
+        </article>
+
+        <article class="work-card card-dark">
+          <span class="card-number">03 / IDEAS</span>
+          <div class="card-art">✳</div>
+          <h3>New projects</h3>
+          <p>Making space to experiment and improve.</p>
         </article>
       </div>
     </section>
 
-    <section class="section contact" id="contact">
-      <div>
-        <p class="eyebrow">Have a project in mind?</p>
-        <h2>Let’s make<br>something good.</h2>
-      </div>
-      <a href="harshrajput2159@gmail.com">Email me ↗</a>
-      <a href="https://www.instagram.com/harsh_rajput.2007/">Instagram ↗</a>
-    </section>
+    <footer id="contact">
+      <p>HAVE AN IDEA?</p>
+      <a href="mailto:your-email@example.com">
+        Let’s make<br>something <em>good.</em> ↗
+      </a>
 
-    <footer>
-      <span>© 2026 harsh rajput</span>
-      <span>Instagram · whatsapp · LinkedIn</span>
+      <div class="footer-bottom">
+        <span>© 2026 Harsh rajput</span>
+        <span>MADE WITH CURIOSITY</span>
+        <a href="#home">BACK TO TOP ↑</a>
+      </div>
     </footer>
   </main>
 </body>
